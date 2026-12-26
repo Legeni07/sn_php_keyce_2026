@@ -38,8 +38,8 @@
                 <label>Date d'embauche * <input type="date" name="date_embauche"></label>
                 <label>Numéro CNPS <input name="numero_cnps" maxlength="20"></label>
                 <label>Salaire de base (FCFA) * <input type="number" name="salaire_base" min="1"></label>
-                <label>Prime de logement (FCFA) <input type="number" name="prime_logement" min="0" value="0"></label>
-                <label>Prime de transport (FCFA) <input type="number" name="prime_transport" min="0" value="0"></label>
+                <label>Indemnité de logement <select name="taux_logement"><option value="0">Aucune (0 %)</option>
+                    <option value="25">Catégorie IX à XII non logé (25 %)</option><option value="40">Déplacé non logé (40 %)</option></select></label>
                 <label>Statut <select name="statut"><option value="actif">Actif</option>
                     <option value="suspendu">Suspendu</option><option value="sorti">Sorti</option></select></label>
             </div>

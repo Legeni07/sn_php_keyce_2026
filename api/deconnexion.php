@@ -1,6 +1,6 @@
 <?php
 // api/deconnexion.php : fermer la session
-// QUESTION 2 - À COMPLÉTER
+// À COMPLÉTER
 //
 // POST
 //   200 : session détruite

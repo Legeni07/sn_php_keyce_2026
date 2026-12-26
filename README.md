@@ -44,4 +44,6 @@ sn_php_keyce_2026/
     └── statistiques.php       À compléter
 ```
 
-Les personnes et l'entreprise sont fictives. Le barème de paie est simplifié et n'a pas de valeur légale.
+Les personnes et l'entreprise sont fictives. Les règles de paie suivent la Convention collective nationale
+du commerce et le Code général des impôts du Cameroun ; elles sont détaillées dans l'énoncé.
+Les bulletins produits n'ont pas de valeur légale.

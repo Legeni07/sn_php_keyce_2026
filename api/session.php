@@ -1,6 +1,6 @@
 <?php
 // api/session.php : utilisateur actuellement connecté
-// QUESTION 2 - À COMPLÉTER
+// À COMPLÉTER
 //
 // GET
 //   200 : donnees = { "id": 1, "nom": "...", "email": "..." }

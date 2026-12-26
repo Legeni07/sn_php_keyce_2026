@@ -13,23 +13,28 @@ demarrerPage('bulletins.html', async () => {
     $('#date-embauche').textContent = dateFr(b.date_embauche);
     $('#date-generation').textContent = dateFr(b.date_generation);
 
-    const gain = (titre, valeur) => Number(valeur) > 0
-        ? `<tr><td>${titre}</td><td></td><td></td><td class="nombre">${montant(valeur)}</td><td></td></tr>` : '';
-    const retenue = (titre, base, taux, valeur) =>
-        `<tr><td>${titre}</td><td class="nombre">${base}</td><td class="nombre">${taux}</td><td></td>
-            <td class="nombre">${montant(valeur)}</td></tr>`;
+    const ligne = (titre, base, taux, gain, retenue, classe = '') => `<tr class="${classe}"><td>${titre}</td>
+        ${[base, taux, gain, retenue].map(v => `<td class="nombre">${v}</td>`).join('')}</tr>`;
+    // Une prime nulle n'est pas imprimée.
+    const prime = (titre, valeur, base = '', taux = '') =>
+        Number(valeur) > 0 ? ligne(titre, base, taux, montant(valeur), '') : '';
+    const baseLogement = Number(b.salaire_base) + Number(b.prime_anciennete);
 
     $('#lignes').innerHTML =
-        gain('Salaire de base', b.salaire_base)
-        + gain('Prime de logement', b.prime_logement)
-        + gain('Prime de transport', b.prime_transport)
-        + gain('Prime exceptionnelle', b.prime_exceptionnelle)
-        + `<tr class="sous-total"><td>Salaire brut</td><td></td><td></td><td class="nombre">${montant(b.salaire_brut)}</td><td></td></tr>`
-        + retenue('CNPS (pension vieillesse)', montant(Math.min(b.salaire_brut, 750000)), '4,2 %', b.cnps)
-        + retenue('IRPP', '', 'barème', b.irpp)
-        + retenue('Centimes additionnels communaux', montant(b.irpp), '10 %', b.cac)
-        + retenue('Crédit foncier', montant(b.salaire_brut), '1 %', b.credit_foncier)
-        + `<tr class="sous-total"><td>Total des retenues</td><td></td><td></td><td></td><td class="nombre">${montant(b.total_retenues)}</td></tr>`;
+        ligne('Salaire de base', '', '', montant(b.salaire_base), '')
+        + prime("Prime d'ancienneté", b.prime_anciennete, montant(b.salaire_base))
+        + prime('Indemnité de logement', b.indemnite_logement, montant(baseLogement))
+        + prime('Prime exceptionnelle', b.prime_exceptionnelle)
+        + ligne('Salaire taxable', '', '', montant(b.salaire_taxable), '', 'sous-total')
+        + prime('Indemnité de transport (non taxée)', b.indemnite_transport, `${Number(b.jours_travailles)} jours`)
+        + ligne('Salaire brut', '', '', montant(b.salaire_brut), '', 'sous-total')
+        + ligne('CNPS (pension vieillesse)', montant(Math.min(b.salaire_taxable, 750000)), '4,2 %', '', montant(b.cnps))
+        + ligne('IRPP', '', 'barème', '', montant(b.irpp))
+        + ligne('Centimes additionnels communaux', montant(b.irpp), '10 %', '', montant(b.cac))
+        + ligne('Crédit foncier', montant(b.salaire_taxable), '1 %', '', montant(b.credit_foncier))
+        + ligne('Redevance audiovisuelle', montant(b.salaire_taxable), 'barème', '', montant(b.rav))
+        + ligne('Taxe de développement local', montant(b.salaire_base), 'barème', '', montant(b.tdl))
+        + ligne('Total des retenues', '', '', '', montant(b.total_retenues), 'sous-total');
     $('#net').textContent = montant(b.salaire_net) + ' FCFA';
 
     $('#feuille').hidden = false;

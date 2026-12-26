@@ -1,6 +1,6 @@
 <?php
 // includes/auth.php : protection des fichiers de l'API
-// QUESTION 2 - À COMPLÉTER
+// À COMPLÉTER
 
 /**
  * Bloque l'accès si aucun utilisateur n'est connecté.

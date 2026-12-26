@@ -1,13 +1,13 @@
 <?php
 // api/statistiques.php : chiffres du tableau de bord
-// QUESTION 5 - À COMPLÉTER
+// À COMPLÉTER
 //
 // GET
 //   200 : donnees = {
 //     "nb_employes": 7,           employés actifs
 //     "nb_departements": 5,
 //     "nb_bulletins": 3,
-//     "masse_salariale": 2860000, somme (salaire de base + primes fixes) des actifs
+//     "masse_salariale": 2310000, somme des salaires de base des employés actifs
 //     "repartition": [ { "departement": "...", "total": 2 }, ... ]
 //   }
 //   repartition : nombre d'employés actifs par département, y compris les

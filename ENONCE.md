@@ -1,166 +1,76 @@
 # Épreuve de Développement PHP
 
-**Semestre 1, Session Normale, Année Académique 2026-2027**
-Classe : B2 | Durée : 2h | Note : /20
+**Semestre 1, Session Normale, Année Académique 2026-2027** | Classe : B2 | Durée : 2h
 
-**Projet : Gestion des Ressources Humaines avec impression des bulletins de paie**
+**Projet : Gestion des Ressources Humaines et Bulletins de Paie : Backend PHP natif / MySQL**
 
-## 1. Contexte et objectif
+## 1. Contexte et Objectif
 
-Une entreprise souhaite gérer ses employés et imprimer leurs bulletins de paie. L'interface (HTML, CSS, JavaScript) et la base de données sont déjà réalisées et vous sont fournies.
+Une entreprise commerciale souhaite gérer ses employés et imprimer leurs bulletins de paie. L'interface (HTML, CSS, JavaScript) et la base de données sont **fournies** sur GitHub : `https://github.com/Legeni07/sn_php_keyce_2026`. Vous devez **développer le backend PHP** et le connecter à cette interface. Aucun code HTML, CSS ou JavaScript n'est demandé : vos fichiers renvoient du JSON avec les fonctions de `includes/fonctions.php`.
 
-Votre travail consiste à **développer le backend en PHP natif avec PDO** et à le connecter à cette interface. Vous n'avez **ni HTML, ni CSS, ni JavaScript à écrire**.
+**Mise en route :** placez le projet dans `htdocs` ou `www`, importez `database/gestion_rh.sql` dans phpMyAdmin, puis mettez `MODE_DEMO` à `false` dans `assets/js/config.js`. Compte de test : `admin@gestion-rh.test` / `Keyce@2026`.
 
-L'interface appelle vos fichiers PHP avec `fetch()`. Vos fichiers ne produisent pas de HTML : ils renvoient du **JSON**, grâce aux fonctions déjà écrites dans `includes/fonctions.php`.
+## 2. Base de Données (fournie)
 
-## 2. Mise en route
-
-- Récupérez le projet `sn_php_keyce_2026` depuis GitHub (`git clone` ou bouton « Code » puis « Download ZIP »).
-- Placez le dossier dans `htdocs` (XAMPP) ou `www` (WAMP), puis démarrez Apache et MySQL.
-- Dans phpMyAdmin, importez `database/gestion_rh.sql`. La base `gestion_rh` est créée avec ses données de test.
-- Ouvrez `http://localhost/sn_php_keyce_2026/`. L'interface s'affiche en mode démonstration : parcourez-la pour voir le résultat attendu.
-- Dans `assets/js/config.js`, passez `MODE_DEMO` à `false`. L'interface utilise désormais votre backend.
-
-Compte de test : `admin@gestion-rh.test`, mot de passe `Keyce@2026`.
-
-## 3. Fichiers du projet
-
-| Fichier | Rôle | État |
-|---|---|---|
-| `config/db.php` | Connexion PDO | À compléter (Q1) |
-| `includes/auth.php` | Protection de l'API | À compléter (Q2) |
-| `api/connexion.php` | Ouvrir une session | À compléter (Q2) |
-| `api/session.php` | Utilisateur connecté | À compléter (Q2) |
-| `api/deconnexion.php` | Fermer la session | À compléter (Q2) |
-| `api/employes.php` | CRUD des employés | À compléter (Q3) |
-| `includes/paie.php` | Calcul de la paie | À compléter (Q4) |
-| `api/bulletins.php` | Bulletins de paie | À compléter (Q4) |
-| `api/departements.php` | Liste des départements | À compléter (Q5) |
-| `api/statistiques.php` | Tableau de bord | À compléter (Q5) |
-| `includes/fonctions.php` | Réponses JSON, lecture des données | Fourni, ne pas modifier |
-| `database/gestion_rh.sql` | Base de données et données de test | Fourni, ne pas modifier |
-| `*.html`, `assets/` | Interface | Fourni, seul `config.js` change |
-
-Chaque fichier à compléter décrit en commentaire les données reçues, la réponse attendue et les étapes (`TODO`). Une fois le travail terminé, supprimez l'appel à `aDevelopper()`.
-
-La base contient quatre tables : `utilisateurs`, `departements`, `employes` et `bulletins`. Un employé appartient à un département ; un bulletin appartient à un employé.
-
-## 4. Fonctions fournies
-
-| Fonction | Utilisation |
+| Table | Contenu |
 |---|---|
-| `lireDonnees()` | Retourne dans un tableau les données envoyées en POST ou PUT (`$_POST` est vide ici) |
-| `lireId()` | Retourne le paramètre `?id=` de l'URL, ou `null` |
-| `repondreSucces($donnees, $message, $code)` | Envoie une réponse de succès et arrête le script |
-| `repondreErreur($message, $code, $erreurs)` | Envoie une erreur et arrête le script |
+| `utilisateurs` | Comptes de connexion (mot de passe haché) |
+| `departements` | Départements de l'entreprise |
+| `employes` | Employés, rattachés à un département : salaire de base, taux de logement, date d'embauche, statut |
+| `bulletins` | Bulletins rattachés à un employé : période, primes, retenues, salaire net |
 
-Exemple :
+## 3. Fonctionnalités à Développer (20 points)
 
-```php
-$requete = $pdo->prepare('SELECT id, nom FROM departements WHERE id = ?');
-$requete->execute([lireId()]);
-$departement = $requete->fetch();
+Chaque fichier contient en commentaire les données reçues, la réponse attendue et les étapes à réaliser (`TODO`).
 
-if (!$departement) {
-    repondreErreur('Département introuvable.', 404);
-}
-repondreSucces($departement);
-```
-
-Codes HTTP à utiliser : 200 (succès), 201 (création), 401 (non connecté), 404 (introuvable), 409 (conflit), 422 (données invalides).
-
-## 5. Travail à faire
-
-### Question 1 : connexion à la base (2 points)
-
-Complétez `config/db.php` : objet PDO dans `$pdo`, encodage `utf8mb4`, options `ERRMODE_EXCEPTION` et `FETCH_ASSOC`, gestion de l'erreur de connexion.
-
-### Question 2 : authentification (4 points)
-
-- **Connexion** (2 pts) : recherchez l'utilisateur par son email, vérifiez le mot de passe avec `password_verify()`, puis enregistrez `id`, `nom` et `email` dans `$_SESSION['utilisateur']`.
-- **Session et déconnexion** (1 pt) : complétez `api/session.php` et `api/deconnexion.php`.
-- **Protection** (1 pt) : complétez `exigerConnexion()`, qui répond avec le code 401 si personne n'est connecté.
-
-### Question 3 : gestion des employés (6 points)
-
-- **Liste et détail** (1,5 pt) : liste triée par nom, avec le nom du département (jointure). Les filtres `recherche` (nom, prénom ou matricule) et `departement` peuvent être combinés.
-- **Création** (2 pts) : contrôlez les données côté serveur. En cas d'erreur, répondez avec le code 422 et un tableau `$erreurs` de la forme `['email' => 'Email invalide.']` : l'interface affiche chaque message sous le champ concerné. Le matricule est généré par le serveur en suivant le dernier attribué (`EMP-0009` après `EMP-0008`).
-- **Modification** (1,5 pt) : mêmes contrôles que la création. L'employé peut conserver son propre email. Le matricule ne change jamais.
-- **Suppression** (1 pt) : refusez avec le code 409 si l'employé possède des bulletins.
-
-Champs obligatoires : nom, prénom, email, poste, département, date d'embauche, salaire de base. Une prime laissée vide vaut 0.
-
-### Question 4 : bulletins de paie (5 points)
-
-- **Calcul** (2,5 pts) : complétez `includes/paie.php` en appliquant les règles de la section 6.
-- **Génération** (1,5 pt) : l'employé doit être actif et ne peut avoir qu'un seul bulletin par mois (code 409 sinon). La référence suit le format `BUL-AAAA-MM-XXXX`, où `XXXX` est l'identifiant de l'employé (exemple : `BUL-2026-12-0001`). Les montants sont calculés par le serveur puis enregistrés.
-- **Liste, détail et suppression** (1 pt) : liste filtrable par mois et par année, de la période la plus récente à la plus ancienne. Le détail alimente la page d'impression.
-
-### Question 5 : tableau de bord (2 points)
-
-- `api/departements.php` (0,5 pt) : départements triés par nom.
-- `api/statistiques.php` (1,5 pt) : indicateurs décrits dans le fichier, calculés en SQL.
-
-### Qualité du code et rendu (1 point)
-
-Code commenté, noms explicites en français, livrables complets.
-
-## 6. Règles de calcul de la paie
-
-Barème simplifié pour l'épreuve. Les montants sont en FCFA. **Arrondissez chaque retenue à l'entier avec `round()`** avant de l'utiliser dans le calcul suivant.
-
-| Étape | Montant | Formule |
+| Fichiers | Travail demandé | Points |
 |---|---|---|
-| 1 | Salaire brut | Salaire de base + prime de logement + prime de transport + prime exceptionnelle |
-| 2 | CNPS | 4,2 % du salaire brut, plafonné à 750 000 |
-| 3 | Base imposable | (Salaire brut × 70 %) − CNPS − 41 667. Si le résultat est négatif, la base vaut 0. Ne pas arrondir |
-| 4 | IRPP | Barème progressif ci-dessous, appliqué à la base imposable |
-| 5 | CAC | 10 % de l'IRPP |
-| 6 | Crédit foncier | 1 % du salaire brut |
-| 7 | Total des retenues | CNPS + IRPP + CAC + Crédit foncier |
-| 8 | Salaire net | Salaire brut − Total des retenues |
+| `config/db.php` | Connexion PDO à la base `gestion_rh` (utf8mb4, exceptions, FETCH_ASSOC) et gestion de l'erreur. | 2 |
+| `includes/auth.php`, `api/connexion.php`, `api/session.php`, `api/deconnexion.php` | Connexion par email et mot de passe (`password_verify`), session, déconnexion. Code 401 si l'utilisateur n'est pas connecté. | 4 |
+| `api/employes.php` | Liste avec recherche et filtre par département, détail, création, modification, suppression. Validation serveur (code 422), email unique, matricule automatique (`EMP-0009` après `EMP-0008`). Suppression refusée (code 409) si l'employé a des bulletins. | 6 |
+| `includes/paie.php` | Calcul de la paie selon la section 4, à partir des barèmes fournis. | 3 |
+| `api/bulletins.php` | Génération pour un employé actif, un seul bulletin par mois (code 409), référence `BUL-AAAA-MM-XXXX` (XXXX : id de l'employé). Liste filtrée, détail pour l'impression, suppression. | 3 |
+| `api/departements.php`, `api/statistiques.php` | Liste des départements et indicateurs du tableau de bord, calculés en SQL. | 2 |
 
-Barème de l'IRPP mensuel. Chaque taux s'applique **uniquement à la part de la base comprise dans la tranche** :
+## 4. Règles de Calcul de la Paie (Cameroun, Convention Collective Nationale du Commerce)
 
-| Tranche de la base imposable | Taux |
+Montants mensuels en FCFA. Arrondissez chaque prime et chaque retenue à l'entier avec `round()`.
+
+| Élément | Formule | Référence |
+|---|---|---|
+| Prime d'ancienneté (PA) | 0 avant 2 ans, puis Salaire de base × [4 % + 2 % × (années complètes − 2)], à la fin du mois payé | Convention art. 73 |
+| Indemnité de logement (IL) | (Salaire de base + PA) × taux : 40 % (déplacé non logé), 25 % (cat. IX à XII non logé) ou 0 % | Convention art. 81 |
+| Indemnité de transport (IT) | 1 300 × jours travaillés | Convention art. 74 |
+| **Salaire taxable (ST)** | Salaire de base + PA + IL + Prime exceptionnelle | CGI art. 32, 33 |
+| **Salaire brut** | ST + IT (transport traité comme un remboursement de frais, non taxé) | CGI art. 31 |
+| CNPS | 4,2 % × ST, avec ST plafonné à 750 000 | CNPS |
+| Net imposable (NI) | ST − 30 % × ST (maximum 400 000) − CNPS − 41 667. Zéro si négatif | CGI art. 29, 34 |
+| IRPP | Par tranches de NI : 10 % jusqu'à 166 667 ; 15 % jusqu'à 250 000 ; 25 % jusqu'à 416 667 ; 35 % au-delà. Zéro si Salaire brut < 62 000 | CGI art. 69, 81 |
+| CAC | 10 % × IRPP | CGI art. 71 |
+| Crédit foncier (CFC) | 1 % × ST | Part salariale |
+| Redevance audiovisuelle (RAV) | Barème `BAREME_RAV` fourni, selon ST | Ord. 89/004 |
+| Développement local (TDL) | Barème `BAREME_TDL` fourni, selon le salaire de base | CGI art. C 86 |
+| **Salaire net** | Salaire brut − (CNPS + IRPP + CAC + CFC + RAV + TDL) | |
+
+| Barème | Retenue mensuelle selon la tranche (borne supérieure incluse) |
 |---|---|
-| De 0 à 166 667 | 10 % |
-| De 166 667 à 250 000 | 15 % |
-| De 250 000 à 416 667 | 25 % |
-| Au-delà de 416 667 | 35 % |
+| RAV (selon ST) | Jusqu'à 50 000 : 0 ; 100 000 : 750 ; 200 000 : 1 950 ; 300 000 : 3 250 ; 400 000 : 4 550 ; 500 000 : 5 850 ; 600 000 : 7 150 ; 700 000 : 8 450 ; 800 000 : 9 750 ; 900 000 : 11 050 ; 1 000 000 : 12 350 ; au-delà : 13 000 |
+| TDL (selon le salaire de base) | Moins de 62 000 : 0 ; jusqu'à 75 000 : 250 ; 100 000 : 500 ; 125 000 : 750 ; 150 000 : 1 000 ; 200 000 : 1 250 ; 250 000 : 1 500 ; 300 000 : 2 000 ; 500 000 : 2 250 ; au-delà : 2 500 |
 
-Exemple pour vérifier votre calcul : employée NGONO Clarisse, sans prime exceptionnelle.
+**Exemple à retrouver :** NGONO Clarisse, novembre 2026, base 350 000, 5 ans d'ancienneté, logement 40 %, 22 jours, prime exceptionnelle 10 000. PA 35 000 ; IL 154 000 ; IT 28 600 ; ST 549 000 ; Brut 577 600 ; CNPS 23 058 ; NI 319 575 ; IRPP 46 560 ; CAC 4 656 ; CFC 5 490 ; RAV 7 150 ; TDL 2 250 ; **Net 488 436**.
 
-| Montant | Détail | Résultat |
-|---|---|---|
-| Salaire brut | 350 000 + 50 000 + 25 000 | 425 000 |
-| CNPS | 425 000 × 4,2 % | 17 850 |
-| Base imposable | 297 500 − 17 850 − 41 667 | 237 983 |
-| IRPP | 166 667 × 10 % + 71 316 × 15 % | 27 364 |
-| CAC | 27 364 × 10 % | 2 736 |
-| Crédit foncier | 425 000 × 1 % | 4 250 |
-| Total des retenues | 17 850 + 27 364 + 2 736 + 4 250 | 52 200 |
-| **Salaire net** | 425 000 − 52 200 | **372 800** |
+## 5. Contraintes Techniques Obligatoires
 
-La base de test contient trois bulletins déjà calculés qui vous permettent d'autres vérifications.
+- **PDO et requêtes préparées** uniquement : `mysqli` et la concaténation de variables dans le SQL sont interdits.
+- **Identifiants** de la base uniquement dans `config/db.php` ; API protégée par `exigerConnexion()`, sauf connexion et déconnexion.
+- **PHP natif**, sans framework, avec un code commenté et des variables en français. Seul `config.js` peut être modifié dans l'interface.
 
-## 7. Contraintes obligatoires
+## 6. Livrables et Modalités de Rendu
 
-- PDO uniquement : `mysqli` est interdit.
-- Requêtes préparées pour toute valeur venant de l'utilisateur : aucune concaténation de variable dans le SQL.
-- Identifiants de la base uniquement dans `config/db.php`.
-- Fichiers de l'API protégés par `exigerConnexion()`, sauf la connexion et la déconnexion.
-- PHP natif : aucun framework ni bibliothèque externe.
+Archive `NOM_Prenom_EXAMEN_DEV_PHP.zip` contenant un dossier à votre nom avec :
 
-En cas d'erreur, l'interface affiche le message renvoyé par PHP. Pour plus de détails, ouvrez les outils du navigateur (F12), onglet « Réseau ».
+- **le projet complet** et l'export SQL de votre base ;
+- **un fichier PDF ou Word** avec les captures d'écran : tableau de bord, employés, erreurs de validation, bulletin généré ;
+- **un fichier README.txt** précisant le serveur local utilisé (XAMPP ou WAMP).
 
-## 8. Livrables
-
-Remettez une archive `NOM_Prenom_EXAMEN_DEV_PHP.zip` contenant un dossier à votre nom avec :
-
-- le projet complet ;
-- un export SQL de votre base à la fin de l'épreuve ;
-- un document PDF ou Word avec les captures d'écran : tableau de bord, liste des employés, erreurs de validation du formulaire, et aperçu d'impression d'un bulletin que vous avez généré ;
-- un fichier `README.txt` indiquant le serveur local utilisé (XAMPP ou WAMP).
-
-Le travail est individuel. Ne publiez pas votre solution sur GitHub avant la fin de l'épreuve.
+NB : Les archives seront collectées par l'administration sur un support numérique (clé USB). Ne publiez pas votre solution sur GitHub.

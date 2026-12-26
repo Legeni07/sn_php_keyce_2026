@@ -44,9 +44,8 @@ CREATE TABLE employes (
     departement_id  INT          NOT NULL,
     date_embauche   DATE         NOT NULL,
     numero_cnps     VARCHAR(20)  NULL,
-    salaire_base    INT UNSIGNED NOT NULL,
-    prime_logement  INT UNSIGNED NOT NULL DEFAULT 0,
-    prime_transport INT UNSIGNED NOT NULL DEFAULT 0,
+    salaire_base    INT UNSIGNED NOT NULL COMMENT 'Salaire catégoriel mensuel',
+    taux_logement   TINYINT UNSIGNED NOT NULL DEFAULT 0 COMMENT 'Indemnité de logement : 0, 25 ou 40 %',
     statut          ENUM('actif','suspendu','sorti') NOT NULL DEFAULT 'actif',
     CONSTRAINT fk_employe_departement
         FOREIGN KEY (departement_id) REFERENCES departements(id)
@@ -63,15 +62,20 @@ CREATE TABLE bulletins (
     employe_id           INT          NOT NULL,
     mois                 TINYINT UNSIGNED  NOT NULL COMMENT '1 à 12',
     annee                SMALLINT UNSIGNED NOT NULL,
+    jours_travailles     TINYINT UNSIGNED  NOT NULL,
     salaire_base         INT UNSIGNED NOT NULL,
-    prime_logement       INT UNSIGNED NOT NULL DEFAULT 0,
-    prime_transport      INT UNSIGNED NOT NULL DEFAULT 0,
+    prime_anciennete     INT UNSIGNED NOT NULL,
+    indemnite_logement   INT UNSIGNED NOT NULL,
+    indemnite_transport  INT UNSIGNED NOT NULL,
     prime_exceptionnelle INT UNSIGNED NOT NULL DEFAULT 0,
+    salaire_taxable      INT UNSIGNED NOT NULL,
     salaire_brut         INT UNSIGNED NOT NULL,
     cnps                 INT UNSIGNED NOT NULL,
     irpp                 INT UNSIGNED NOT NULL,
-    cac                  INT UNSIGNED NOT NULL,
+    cac                  INT UNSIGNED NOT NULL COMMENT 'Centimes additionnels communaux',
     credit_foncier       INT UNSIGNED NOT NULL,
+    rav                  INT UNSIGNED NOT NULL COMMENT 'Redevance audiovisuelle',
+    tdl                  INT UNSIGNED NOT NULL COMMENT 'Taxe de développement local',
     total_retenues       INT UNSIGNED NOT NULL,
     salaire_net          INT UNSIGNED NOT NULL,
     date_generation      DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -96,18 +100,18 @@ INSERT INTO departements (id, nom) VALUES
 (5, 'Commercial');
 
 INSERT INTO employes
-(id, matricule, nom, prenom, email, telephone, poste, departement_id, date_embauche, numero_cnps, salaire_base, prime_logement, prime_transport, statut) VALUES
-(1, 'EMP-0001', 'MBARGA',  'Alain',     'alain.mbarga@gestion-rh.test',     '600 00 00 01', 'Directeur général',     1, '2018-01-08', 'CNPS-000001', 850000, 150000, 50000, 'actif'),
-(2, 'EMP-0002', 'NGONO',   'Clarisse',  'clarisse.ngono@gestion-rh.test',   '600 00 00 02', 'Développeuse web',      2, '2021-03-15', 'CNPS-000002', 350000,  50000, 25000, 'actif'),
-(3, 'EMP-0003', 'TCHOUA',  'Bertrand',  'bertrand.tchoua@gestion-rh.test',  '600 00 00 03', 'Administrateur réseau', 2, '2020-09-01', 'CNPS-000003', 300000,  45000, 25000, 'actif'),
-(4, 'EMP-0004', 'FOTSING', 'Mireille',  'mireille.fotsing@gestion-rh.test', '600 00 00 04', 'Chef comptable',        3, '2019-05-20', 'CNPS-000004', 420000,  60000, 30000, 'actif'),
-(5, 'EMP-0005', 'ABENA',   'Solange',   'solange.abena@gestion-rh.test',    '600 00 00 05', 'Assistante RH',         4, '2023-02-01', 'CNPS-000005', 180000,  30000, 20000, 'actif'),
-(6, 'EMP-0006', 'HAMADOU', 'Ibrahim',   'ibrahim.hamadou@gestion-rh.test',  '600 00 00 06', 'Commercial terrain',    5, '2022-11-14', 'CNPS-000006', 150000,  25000, 30000, 'actif'),
-(7, 'EMP-0007', 'EKOTTO',  'Paul',      'paul.ekotto@gestion-rh.test',      NULL,           'Agent d''accueil',      4, '2024-07-01', NULL,          60000,       0, 10000, 'actif'),
-(8, 'EMP-0008', 'KAMDEM',  'Josiane',   'josiane.kamdem@gestion-rh.test',   '600 00 00 08', 'Commerciale',           5, '2020-01-06', 'CNPS-000008', 160000,  25000, 30000, 'suspendu');
+(id, matricule, nom, prenom, email, telephone, poste, departement_id, date_embauche, numero_cnps, salaire_base, taux_logement, statut) VALUES
+(1, 'EMP-0001', 'MBARGA',  'Alain',     'alain.mbarga@gestion-rh.test',     '600 00 00 01', 'Directeur général',     1, '2018-01-08', 'CNPS-000001', 850000, 25, 'actif'),
+(2, 'EMP-0002', 'NGONO',   'Clarisse',  'clarisse.ngono@gestion-rh.test',   '600 00 00 02', 'Développeuse web',      2, '2021-03-15', 'CNPS-000002', 350000, 40, 'actif'),
+(3, 'EMP-0003', 'TCHOUA',  'Bertrand',  'bertrand.tchoua@gestion-rh.test',  '600 00 00 03', 'Administrateur réseau', 2, '2020-09-01', 'CNPS-000003', 300000, 0, 'actif'),
+(4, 'EMP-0004', 'FOTSING', 'Mireille',  'mireille.fotsing@gestion-rh.test', '600 00 00 04', 'Chef comptable',        3, '2019-05-20', 'CNPS-000004', 420000, 25, 'actif'),
+(5, 'EMP-0005', 'ABENA',   'Solange',   'solange.abena@gestion-rh.test',    '600 00 00 05', 'Assistante RH',         4, '2023-02-01', 'CNPS-000005', 180000, 0, 'actif'),
+(6, 'EMP-0006', 'HAMADOU', 'Ibrahim',   'ibrahim.hamadou@gestion-rh.test',  '600 00 00 06', 'Commercial terrain',    5, '2022-11-14', 'CNPS-000006', 150000, 40, 'actif'),
+(7, 'EMP-0007', 'EKOTTO',  'Paul',      'paul.ekotto@gestion-rh.test',      NULL,           'Agent d''accueil',      4, '2024-07-01', NULL,          60000, 0, 'actif'),
+(8, 'EMP-0008', 'KAMDEM',  'Josiane',   'josiane.kamdem@gestion-rh.test',   '600 00 00 08', 'Commerciale',           5, '2020-01-06', 'CNPS-000008', 160000, 0, 'suspendu');
 
 INSERT INTO bulletins
-(reference, employe_id, mois, annee, salaire_base, prime_logement, prime_transport, prime_exceptionnelle, salaire_brut, cnps, irpp, cac, credit_foncier, total_retenues, salaire_net, date_generation) VALUES
-('BUL-2026-11-0002', 2, 11, 2026, 350000, 50000, 25000, 0, 425000, 17850, 27364, 2736, 4250, 52200, 372800, '2026-11-28 10:00:00'),
-('BUL-2026-11-0004', 4, 11, 2026, 420000, 60000, 30000, 50000, 560000, 23520, 48370, 4837, 5600, 82327, 477673, '2026-11-28 10:00:00'),
-('BUL-2026-11-0007', 7, 11, 2026, 60000, 0, 10000, 0, 70000, 2940, 439, 44, 700, 4123, 65877, '2026-11-28 10:00:00');
+(reference, employe_id, mois, annee, jours_travailles, salaire_base, prime_exceptionnelle, prime_anciennete, indemnite_logement, indemnite_transport, salaire_taxable, salaire_brut, cnps, irpp, cac, credit_foncier, rav, tdl, total_retenues, salaire_net, date_generation) VALUES
+('BUL-2026-11-0002', 2, 11, 2026, 22, 350000, 10000, 35000, 154000, 28600, 549000, 577600, 23058, 46560, 4656, 5490, 7150, 2250, 89164, 488436, '2026-11-28 10:00:00'),
+('BUL-2026-11-0004', 4, 11, 2026, 22, 420000, 50000, 58800, 119700, 28600, 648500, 677100, 27237, 62928, 6293, 6485, 8450, 2250, 113643, 563457, '2026-11-28 10:00:00'),
+('BUL-2026-11-0007', 7, 11, 2026, 20, 60000, 0, 2400, 0, 26000, 62400, 88400, 2621, 0, 0, 624, 750, 0, 3995, 84405, '2026-11-28 10:00:00');

@@ -1,6 +1,6 @@
 <?php
 // api/departements.php : liste des départements
-// QUESTION 5 - À COMPLÉTER
+// À COMPLÉTER
 //
 // GET
 //   200 : donnees = [ { "id": 1, "nom": "..." }, ... ] triés par nom

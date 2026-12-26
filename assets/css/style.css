@@ -58,7 +58,7 @@ input, select { display: block; width: 100%; height: 42px; margin-top: 4px; padd
 .filtres label { flex: 0 1 240px; }
 .compteur { margin-left: auto; color: var(--discret); }
 .panneau { margin-bottom: 32px; padding: 20px; border: 1px solid var(--trait); border-radius: 8px; background: var(--surface); }
-.ligne-formulaire { display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr auto; gap: 16px; align-items: start; }
+.ligne-formulaire { display: grid; grid-template-columns: 2fr 1fr .8fr .9fr 1.5fr auto; gap: 16px; align-items: start; }
 .ligne-formulaire .bouton { height: 42px; margin-top: 25px; padding-block: 0; }
 .deux-colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
 

@@ -1,6 +1,6 @@
 <?php
 // api/connexion.php : ouvrir une session
-// QUESTION 2 - À COMPLÉTER
+// À COMPLÉTER
 //
 // POST  { "email": "...", "mot_de_passe": "..." }
 //   200 : donnees = { "id": 1, "nom": "...", "email": "..." }

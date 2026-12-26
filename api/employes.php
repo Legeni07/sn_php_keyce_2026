@@ -1,6 +1,6 @@
 <?php
 // api/employes.php : gestion des employés (CRUD)
-// QUESTION 3 - À COMPLÉTER
+// À COMPLÉTER
 //
 // GET                              liste ; filtres facultatifs ?recherche=...&departement=2
 // GET     ?id=3                    un employé (404 s'il n'existe pas)
@@ -25,7 +25,8 @@ function validerEmploye(PDO $pdo, array $donnees, ?int $id = null): array
 {
     $erreurs = [];
     // TODO 3.1 : champs obligatoires, email valide et unique, date valide,
-    //            montants entiers positifs, département existant, statut autorisé.
+    //            salaire entier positif, taux de logement (0, 25 ou 40),
+    //            département existant, statut autorisé.
     return $erreurs;
 }
 

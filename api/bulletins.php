@@ -1,10 +1,10 @@
 <?php
 // api/bulletins.php : gestion des bulletins de paie
-// QUESTION 4 - À COMPLÉTER
+// À COMPLÉTER
 //
 // GET                              liste ; filtres facultatifs ?mois=11&annee=2026
 // GET     ?id=1                    un bulletin complet, pour l'impression (404 sinon)
-// POST    { employe_id, mois, annee, prime_exceptionnelle }   génération (201)
+// POST    { employe_id, mois, annee, jours_travailles, prime_exceptionnelle }   génération (201)
 // DELETE  ?id=1                    suppression (200)
 //
 // Chaque bulletin renvoyé contient toutes les colonnes de la table bulletins et,
@@ -26,7 +26,7 @@ switch ($_SERVER['REQUEST_METHOD']) {
         break;
 
     case 'POST':
-        // TODO 4.3 : - contrôler le mois, l'année et la prime (422) ;
+        // TODO 4.3 : - contrôler le mois, l'année, les jours (0 à 31) et la prime (422) ;
         //            - vérifier que l'employé existe et qu'il est actif (422) ;
         //            - refuser un second bulletin pour la même période (409) ;
         //            - appeler calculerPaie() puis enregistrer le bulletin ;

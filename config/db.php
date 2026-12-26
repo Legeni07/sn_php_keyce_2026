@@ -1,6 +1,6 @@
 <?php
 // config/db.php : connexion PDO à la base gestion_rh
-// QUESTION 1 - À COMPLÉTER
+// À COMPLÉTER
 // C'est le SEUL fichier qui contient les identifiants de la base.
 
 define('DB_HOST', 'localhost');
