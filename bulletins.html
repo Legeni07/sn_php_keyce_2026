@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bulletins de paie | Gestion RH</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <main>
+        <h1>Bulletins de paie</h1>
+        <form id="form-bulletin" class="panneau" novalidate>
+            <h2>Générer un bulletin</h2>
+            <div class="ligne-formulaire">
+                <label>Employé <select name="employe_id"><option value="">Choisir</option></select></label>
+                <label>Mois <select name="mois"></select></label>
+                <label>Année <input type="number" name="annee" min="2000" max="2100"></label>
+                <label>Prime exceptionnelle (FCFA) <input type="number" name="prime_exceptionnelle" min="0" value="0"></label>
+                <button type="submit" class="bouton">Générer</button>
+            </div>
+        </form>
+        <form id="filtres" class="filtres">
+            <label>Mois <select name="mois"><option value="">Tous</option></select></label>
+            <label>Année <input type="number" name="annee" placeholder="Toutes"></label>
+            <span id="compteur" class="compteur" aria-live="polite"></span>
+        </form>
+        <div class="defilement"><table>
+            <thead><tr><th>Référence</th><th>Employé</th><th>Période</th><th class="nombre">Brut</th>
+                <th class="nombre">Retenues</th><th class="nombre">Net à payer</th><th>Actions</th></tr></thead>
+            <tbody id="liste-bulletins"></tbody>
+        </table></div>
+    </main>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/demo.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/bulletins.js"></script>
+</body>
+</html>

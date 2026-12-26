@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Employés | Gestion RH</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <main>
+        <div class="titre-page">
+            <h1>Employés</h1>
+            <button type="button" class="bouton" id="nouvel-employe">Ajouter un employé</button>
+        </div>
+        <form id="filtres" class="filtres">
+            <label>Recherche <input type="search" name="recherche" placeholder="Nom, prénom ou matricule"></label>
+            <label>Département <select name="departement"><option value="">Tous</option></select></label>
+            <span id="compteur" class="compteur" aria-live="polite"></span>
+        </form>
+        <div class="defilement"><table>
+            <thead><tr><th>Matricule</th><th>Nom et prénom</th><th>Poste</th><th>Département</th>
+                <th class="nombre">Salaire de base</th><th>Statut</th><th>Actions</th></tr></thead>
+            <tbody id="liste-employes"></tbody>
+        </table></div>
+    </main>
+
+    <dialog id="fenetre-employe" aria-labelledby="titre-fenetre">
+        <!-- novalidate : c'est votre code PHP qui doit contrôler les données -->
+        <form id="form-employe" novalidate>
+            <h2 id="titre-fenetre">Nouvel employé</h2>
+            <div class="grille">
+                <label>Nom * <input name="nom" maxlength="60"></label>
+                <label>Prénom * <input name="prenom" maxlength="60"></label>
+                <label>Email * <input type="email" name="email" maxlength="100"></label>
+                <label>Téléphone <input type="tel" name="telephone" maxlength="20"></label>
+                <label>Poste * <input name="poste" maxlength="80"></label>
+                <label>Département * <select name="departement_id"><option value="">Choisir</option></select></label>
+                <label>Date d'embauche * <input type="date" name="date_embauche"></label>
+                <label>Numéro CNPS <input name="numero_cnps" maxlength="20"></label>
+                <label>Salaire de base (FCFA) * <input type="number" name="salaire_base" min="1"></label>
+                <label>Prime de logement (FCFA) <input type="number" name="prime_logement" min="0" value="0"></label>
+                <label>Prime de transport (FCFA) <input type="number" name="prime_transport" min="0" value="0"></label>
+                <label>Statut <select name="statut"><option value="actif">Actif</option>
+                    <option value="suspendu">Suspendu</option><option value="sorti">Sorti</option></select></label>
+            </div>
+            <div class="pied-formulaire">
+                <button type="button" class="bouton secondaire" id="annuler">Annuler</button>
+                <button type="submit" class="bouton">Enregistrer</button>
+            </div>
+        </form>
+    </dialog>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/demo.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/employes.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tableau de bord | Gestion RH</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <main>
+        <h1>Tableau de bord</h1>
+        <dl class="indicateurs">
+            <div class="principal"><dt>Masse salariale mensuelle (FCFA)</dt><dd id="masse-salariale">-</dd></div>
+            <div><dt>Employés actifs</dt><dd id="nb-employes">-</dd></div>
+            <div><dt>Départements</dt><dd id="nb-departements">-</dd></div>
+            <div><dt>Bulletins générés</dt><dd id="nb-bulletins">-</dd></div>
+        </dl>
+        <div class="deux-colonnes">
+            <section>
+                <h2>Employés actifs par département</h2>
+                <ul id="repartition" class="repartition"></ul>
+            </section>
+            <section>
+                <h2>Derniers bulletins</h2>
+                <div class="defilement"><table>
+                    <thead><tr><th>Employé</th><th>Période</th><th class="nombre">Net (FCFA)</th></tr></thead>
+                    <tbody id="derniers-bulletins"></tbody>
+                </table></div>
+            </section>
+        </div>
+    </main>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/demo.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/tableau-de-bord.js"></script>
+</body>
+</html>

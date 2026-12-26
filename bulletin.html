@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bulletin de paie | Gestion RH</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <main>
+        <div class="titre-page sans-impression">
+            <a href="bulletins.html">Retour aux bulletins</a>
+            <button type="button" class="bouton" id="imprimer" disabled>Imprimer le bulletin</button>
+        </div>
+        <article id="feuille" class="feuille" hidden>
+            <header class="feuille-entete">
+                <div>
+                    <strong>Entreprise Exemple SARL</strong><br>
+                    Douala, Cameroun<br>
+                    N° employeur CNPS : 000-0000000
+                </div>
+                <div class="feuille-titre">
+                    <h1>Bulletin de paie</h1>
+                    <p id="periode"></p>
+                    <p data-champ="reference"></p>
+                </div>
+            </header>
+            <dl class="identite">
+                <div><dt>Nom</dt><dd data-champ="nom"></dd></div>
+                <div><dt>Prénom</dt><dd data-champ="prenom"></dd></div>
+                <div><dt>Matricule</dt><dd data-champ="matricule"></dd></div>
+                <div><dt>N° CNPS</dt><dd data-champ="numero_cnps"></dd></div>
+                <div><dt>Poste</dt><dd data-champ="poste"></dd></div>
+                <div><dt>Département</dt><dd data-champ="departement"></dd></div>
+                <div><dt>Date d'embauche</dt><dd id="date-embauche"></dd></div>
+                <div><dt>Établi le</dt><dd id="date-generation"></dd></div>
+            </dl>
+            <table>
+                <thead><tr><th>Rubrique</th><th class="nombre">Base</th><th class="nombre">Taux</th>
+                    <th class="nombre">Gains</th><th class="nombre">Retenues</th></tr></thead>
+                <tbody id="lignes"></tbody>
+            </table>
+            <p class="net"><span>Net à payer</span> <strong id="net"></strong></p>
+            <div class="signatures"><p>Signature de l'employeur</p><p>Signature de l'employé</p></div>
+            <p class="mention">Barème simplifié à usage pédagogique. Document sans valeur légale.</p>
+        </article>
+    </main>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/demo.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/bulletin.js"></script>
+</body>
+</html>
